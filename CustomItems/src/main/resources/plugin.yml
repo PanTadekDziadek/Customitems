@@ -1,0 +1,9 @@
+name: CustomItems
+version: 1.0.0
+main: pl.customitems.CustomItemsPlugin
+api-version: '1.21'
+author: ChatGPT
+commands:
+  crafting:
+    description: Otwiera menu custom itemów
+    usage: /crafting
