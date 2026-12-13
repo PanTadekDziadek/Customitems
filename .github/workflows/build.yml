@@ -1,0 +1,28 @@
+
+name: Build CustomItems
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Build plugin
+        run: mvn -B package
+      - name: Upload plugin JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: CustomItems-1.0.0
+          path: target/CustomItems-1.0.0.jar
